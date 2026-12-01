@@ -1,0 +1,67 @@
+{
+  "is_dummy": true,
+  "task_type": "classification",
+  "best_model_name": "Model 2 (BPNN 2 Hidden Layer) [CONTOH]",
+  "architecture": {
+    "input_neurons": 4,
+    "hidden_layers": [16, 8],
+    "hidden_activation": "ReLU",
+    "output_neurons": 1,
+    "output_activation": "Sigmoid",
+    "learning_rate": 0.01,
+    "epochs": 200,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "framework": "scikit-learn (MLPClassifier)",
+    "other_params": "random_state=42, early_stopping=True"
+  },
+  "primary_metric_name": "Accuracy",
+  "best_metrics": {
+    "Accuracy": 0.89,
+    "Precision": 0.88,
+    "Recall": 0.90,
+    "F1-Score": 0.89
+  },
+  "experiments": [
+    {
+      "Model": "Model 1 [CONTOH]",
+      "Hidden Layer": "8",
+      "Activation": "ReLU",
+      "Learning Rate": 0.01,
+      "Epoch": 100,
+      "Batch Size": 32,
+      "Optimizer": "Adam",
+      "Accuracy": 0.82,
+      "Precision": 0.81,
+      "Recall": 0.83,
+      "F1-Score": 0.82
+    },
+    {
+      "Model": "Model 2 [CONTOH]",
+      "Hidden Layer": "16-8",
+      "Activation": "ReLU",
+      "Learning Rate": 0.01,
+      "Epoch": 200,
+      "Batch Size": 32,
+      "Optimizer": "Adam",
+      "Accuracy": 0.89,
+      "Precision": 0.88,
+      "Recall": 0.90,
+      "F1-Score": 0.89
+    },
+    {
+      "Model": "Model 3 [CONTOH]",
+      "Hidden Layer": "32-16-8",
+      "Activation": "Tanh",
+      "Learning Rate": 0.001,
+      "Epoch": 300,
+      "Batch Size": 16,
+      "Optimizer": "SGD",
+      "Accuracy": 0.86,
+      "Precision": 0.85,
+      "Recall": 0.87,
+      "F1-Score": 0.86
+    }
+  ],
+  "conclusion": "[CONTOH/DUMMY] Model 2 menghasilkan performa terbaik berdasarkan keseimbangan Accuracy dan F1-Score dengan arsitektur 16-8 yang tidak overfitting. Ganti teks ini dengan analisis final dari Orang 3."
+}

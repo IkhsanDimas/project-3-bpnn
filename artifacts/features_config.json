@@ -1,0 +1,79 @@
+{
+  "is_dummy": true,
+  "project_title": "[CONTOH] Aplikasi Klasifikasi Risiko Kesehatan Berbasis BPNN",
+  "project_subtitle": "Tugas Project 3 Data Sains — Implementasi Backpropagation Neural Network",
+  "task_type": "classification",
+  "problem_identification": {
+    "problem": "[CONTOH/DUMMY] Belum tersedianya sistem skrining cepat berbasis data untuk mengidentifikasi tingkat risiko awal sebelum pemeriksaan lanjutan.",
+    "importance": "[CONTOH/DUMMY] Deteksi dini membantu pengambilan keputusan lebih cepat dan mengurangi keterlambatan penanganan.",
+    "target_users": "[CONTOH/DUMMY] Tenaga analis, praktisi terkait, atau pengguna umum sebagai alat bantu skrining awal.",
+    "goal": "[CONTOH/DUMMY] Membangun model Backpropagation Neural Network yang akurat beserta aplikasi web interaktif untuk klasifikasi/prediksi."
+  },
+  "dataset_info": {
+    "name": "[CONTOH/DUMMY] Dataset Contoh (Silakan ganti sesuai dataset final Orang 1)",
+    "source": "[CONTOH/DUMMY] Kaggle / UCI / Instansi Pemerintah (cantumkan URL resmi)",
+    "total_rows": 0,
+    "total_features": 4,
+    "period": "[CONTOH/DUMMY] Cantumkan periode pengumpulan data",
+    "split_ratio": "80% Training / 20% Testing",
+    "target_name": "kelas_risiko",
+    "target_description": "[CONTOH/DUMMY] Label kelas hasil klasifikasi (0 = Risiko Rendah, 1 = Risiko Tinggi)",
+    "class_labels": {
+      "0": "Risiko Rendah",
+      "1": "Risiko Tinggi"
+    },
+    "unit": ""
+  },
+  "features": [
+    {
+      "name": "fitur_numerik_1",
+      "label": "Fitur Numerik 1 (Contoh)",
+      "type": "float",
+      "min": 0.0,
+      "max": 100.0,
+      "default": 50.0,
+      "step": 0.5,
+      "unit": "satuan",
+      "description": "[CONTOH] Nilai indikator utama pertama dari dataset.",
+      "reason": "[CONTOH] Digunakan karena berkorelasi dengan variabel target.",
+      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1 (misal: Nama Penulis, Tahun)."
+    },
+    {
+      "name": "fitur_numerik_2",
+      "label": "Fitur Numerik 2 (Contoh)",
+      "type": "float",
+      "min": 0.0,
+      "max": 200.0,
+      "default": 80.0,
+      "step": 1.0,
+      "unit": "satuan",
+      "description": "[CONTOH] Nilai pengukuran kedua dari dataset.",
+      "reason": "[CONTOH] Menunjukkan variasi karakteristik antar sampel.",
+      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1."
+    },
+    {
+      "name": "fitur_integer_3",
+      "label": "Fitur Bilangan Bulat 3 (Contoh)",
+      "type": "int",
+      "min": 1,
+      "max": 100,
+      "default": 30,
+      "step": 1,
+      "unit": "tahun",
+      "description": "[CONTOH] Variabel demografis atau hitungan diskrit.",
+      "reason": "[CONTOH] Faktor dasar yang memengaruhi karakteristik sampel.",
+      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1."
+    },
+    {
+      "name": "fitur_kategori_4",
+      "label": "Fitur Kategorikal 4 (Contoh)",
+      "type": "select",
+      "options": ["Kategori A", "Kategori B", "Kategori C"],
+      "default": "Kategori A",
+      "unit": "",
+      "description": "[CONTOH] Contoh fitur berbentuk kategori/pilihan.",
+      "reason": "[CONTOH] Membedakan kelompok kondisi pada sampel.",
+      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1."
+    }
+  ]
+}
