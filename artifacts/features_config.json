@@ -1,79 +1,84 @@
 {
-  "is_dummy": true,
-  "project_title": "[CONTOH] Aplikasi Klasifikasi Risiko Kesehatan Berbasis BPNN",
-  "project_subtitle": "Tugas Project 3 Data Sains — Implementasi Backpropagation Neural Network",
+  "is_dummy": false,
+  "project_title": "Klasifikasi Sentimen Ulasan Produk E-Commerce (BPNN)",
+  "project_subtitle": "Implementasi Backpropagation Neural Network Berdasarkan Karakteristik & Representasi Teks pada Dataset PRDECT-ID",
   "task_type": "classification",
   "problem_identification": {
-    "problem": "[CONTOH/DUMMY] Belum tersedianya sistem skrining cepat berbasis data untuk mengidentifikasi tingkat risiko awal sebelum pemeriksaan lanjutan.",
-    "importance": "[CONTOH/DUMMY] Deteksi dini membantu pengambilan keputusan lebih cepat dan mengurangi keterlambatan penanganan.",
-    "target_users": "[CONTOH/DUMMY] Tenaga analis, praktisi terkait, atau pengguna umum sebagai alat bantu skrining awal.",
-    "goal": "[CONTOH/DUMMY] Membangun model Backpropagation Neural Network yang akurat beserta aplikasi web interaktif untuk klasifikasi/prediksi."
+    "problem": "Platform e-commerce menghasilkan ribuan ulasan produk berbahasa Indonesia yang tidak terstruktur, penuh singkatan informal, serta variasi emosi sehingga sulit dipantau dan diklasifikasikan sentimennya secara manual.",
+    "importance": "Klasifikasi sentimen otomatis membantu mengidentifikasi keluhan maupun kepuasan pelanggan secara cepat agar kualitas produk dan layanan penjual dapat segera dievaluasi.",
+    "target_users": "Penjual/pelaku UMKM di e-commerce, tim pengelola toko online, dan calon pembeli yang membutuhkan ringkasan sentimen ulasan produk.",
+    "goal": "Membangun model Backpropagation Neural Network (BPNN / MLPClassifier) dengan preprocessing teks terstruktur dan menyajikan aplikasi web interaktif untuk klasifikasi sentimen ulasan produk secara real-time."
   },
   "dataset_info": {
-    "name": "[CONTOH/DUMMY] Dataset Contoh (Silakan ganti sesuai dataset final Orang 1)",
-    "source": "[CONTOH/DUMMY] Kaggle / UCI / Instansi Pemerintah (cantumkan URL resmi)",
-    "total_rows": 0,
-    "total_features": 4,
-    "period": "[CONTOH/DUMMY] Cantumkan periode pengumpulan data",
-    "split_ratio": "80% Training / 20% Testing",
-    "target_name": "kelas_risiko",
-    "target_description": "[CONTOH/DUMMY] Label kelas hasil klasifikasi (0 = Risiko Rendah, 1 = Risiko Tinggi)",
+    "name": "PRDECT-ID (Indonesian Product Reviews Dataset)",
+    "source": "Publik — Sutoyo et al. (2022), 'PRDECT-ID: Indonesian product reviews dataset for emotions classification tasks', Data in Brief, Vol. 44, Art. 108554 (DOI: 10.1016/j.dib.2022.108554) | File lokal: data/raw/PRDECT-ID Dataset.csv",
+    "total_rows": 5400,
+    "clean_rows": 5250,
+    "total_features": 5000,
+    "period": "Dipublikasikan Oktober 2022 (29 kategori produk Tokopedia)",
+    "split_ratio": "80% Training (4.200 ulasan) / 20% Testing (1.050 ulasan) — Stratified, random_state=42",
+    "target_name": "Sentiment",
+    "target_description": "Label sentimen biner hasil anotasi pada ulasan produk (0 = Negative, 1 = Positive)",
     "class_labels": {
-      "0": "Risiko Rendah",
-      "1": "Risiko Tinggi"
+      "0": "Negative",
+      "1": "Positive"
     },
     "unit": ""
   },
+  "example_reviews": [
+    {
+      "label": "Contoh Ulasan Positif",
+      "text": "Barang original, pengiriman cepat banget, packing rapi dan penjual ramah. Recommended!"
+    },
+    {
+      "label": "Contoh Ulasan Negatif",
+      "text": "Pengiriman sangat lama, barang datang dalam keadaan rusak dan respon penjual kurang bagus. Kecewa."
+    },
+    {
+      "label": "Contoh Ulasan Mengandung Negasi",
+      "text": "Harganya murah sih, tapi kualitas barang tidak sesuai deskripsi dan kurang memuaskan."
+    }
+  ],
   "features": [
     {
-      "name": "fitur_numerik_1",
-      "label": "Fitur Numerik 1 (Contoh)",
-      "type": "float",
-      "min": 0.0,
-      "max": 100.0,
-      "default": 50.0,
-      "step": 0.5,
-      "unit": "satuan",
-      "description": "[CONTOH] Nilai indikator utama pertama dari dataset.",
-      "reason": "[CONTOH] Digunakan karena berkorelasi dengan variabel target.",
-      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1 (misal: Nama Penulis, Tahun)."
+      "name": "Customer Review (Normalized P6)",
+      "label": "Teks Ulasan Ternormalisasi (Case Folding + Slang Normalization)",
+      "type": "text",
+      "description": "Pembersihan URL, mention/hashtag, angka, karakter berulang (>=3 jadi 2), case folding huruf kecil, dan normalisasi singkatan informal (mis. tdk->tidak, blm->belum, bgt->banget) tanpa stemming maupun penghapusan stopword agresif.",
+      "reason": "Ulasan e-commerce Indonesia banyak menggunakan kata tidak baku dan variasi kapitalisasi; normalisasi teks + case folding (skenario P6) terbukti signifikan menaikkan F1-score (p=0.000774) dibanding pembersihan dasar, sedangkan stemming/stopword removal tidak memberi peningkatan signifikan.",
+      "reference": "Agiputra & Unjung (2026), 'Preprocessing Choices and N-gram Representation in Indonesian Product Review Sentiment Classification', CEPAT Journal, Vol. 5, No. 2, pp. 192-205 (DOI: 10.25124/cepat.v5i02.12451)."
     },
     {
-      "name": "fitur_numerik_2",
-      "label": "Fitur Numerik 2 (Contoh)",
-      "type": "float",
-      "min": 0.0,
-      "max": 200.0,
-      "default": 80.0,
-      "step": 1.0,
-      "unit": "satuan",
-      "description": "[CONTOH] Nilai pengukuran kedua dari dataset.",
-      "reason": "[CONTOH] Menunjukkan variasi karakteristik antar sampel.",
-      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1."
+      "name": "TF-IDF Unigram",
+      "label": "Bobot TF-IDF Unigram (2.146 Fitur Kata Tunggal)",
+      "type": "numeric_vector",
+      "description": "Pembobotan frekuensi kemunculan kata tunggal relatif terhadap seluruh korpus ulasan latih.",
+      "reason": "Menangkap kata-kata kunci pembawa muatan sentimen seperti 'bagus', 'cepat', 'rusak', atau 'kecewa' dengan bobot diskriminatif yang lebih baik dibanding frekuensi mentah.",
+      "reference": "Agiputra & Unjung (2026), CEPAT Journal Vol. 5 No. 2; serta Febrina (2025), 'Klasifikasi Sentimen Ulasan Produk Shopee Menggunakan Jaringan Syaraf Tiruan Backpropagation dan Random Forest', Jurnal J-MendiKKom, Vol. 2, No. 1, pp. 22-28."
     },
     {
-      "name": "fitur_integer_3",
-      "label": "Fitur Bilangan Bulat 3 (Contoh)",
-      "type": "int",
-      "min": 1,
-      "max": 100,
-      "default": 30,
-      "step": 1,
-      "unit": "tahun",
-      "description": "[CONTOH] Variabel demografis atau hitungan diskrit.",
-      "reason": "[CONTOH] Faktor dasar yang memengaruhi karakteristik sampel.",
-      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1."
+      "name": "TF-IDF Bigram",
+      "label": "Bobot TF-IDF Bigram (2.854 Fitur Pasangan 2 Kata, Total 5.000 Fitur)",
+      "type": "numeric_vector",
+      "description": "Representasi pasangan dua kata berurutan pada TfidfVectorizer(ngram_range=(1,2), max_features=5000, min_df=2).",
+      "reason": "Menangkap konteks frasa lokal seperti 'tidak bagus' atau 'pengiriman lama'; penambahan bigram terbukti meningkatkan F1-score MLP secara signifikan secara statistik (p=0.005682) dibanding unigram saja.",
+      "reference": "Agiputra & Unjung (2026), CEPAT Journal, Vol. 5, No. 2, pp. 192-205."
     },
     {
-      "name": "fitur_kategori_4",
-      "label": "Fitur Kategorikal 4 (Contoh)",
-      "type": "select",
-      "options": ["Kategori A", "Kategori B", "Kategori C"],
-      "default": "Kategori A",
-      "unit": "",
-      "description": "[CONTOH] Contoh fitur berbentuk kategori/pilihan.",
-      "reason": "[CONTOH] Membedakan kelompok kondisi pada sampel.",
-      "reference": "[CONTOH/DUMMY] Ganti dengan referensi jurnal/prosiding/buku dari Orang 1."
+      "name": "Negation Preservation",
+      "label": "Pelestarian Kata Negasi (tidak, bukan, kurang, jangan, belum, tanpa)",
+      "type": "lexical_rule",
+      "description": "Kata negasi dipertahankan utuh selama preprocessing agar tetap berpasangan dengan kata sifat di sebelahnya pada fitur unigram/bigram.",
+      "reason": "Penghapusan kata negasi sebagai stopword dapat membalik makna ulasan (mis. 'tidak bagus' terbaca 'bagus'); pemeliharaan kata negasi menjaga keutuhan arah sentimen.",
+      "reference": "Agiputra & Unjung (2026), Section 2.2 (p. 195); serta didukung Solihin, Utomo, & Barkah (2026), 'Impact of Stopword Variation on Qur'anic Text Classification using SVM and BPNN', JINITA, Vol. 8, No. 1, pp. 173-183 (DOI: 10.35970/jinita.v8i1.3069) mengenai bahaya penghapusan kata penting."
+    },
+    {
+      "name": "Sublinear TF & L2 Normalization",
+      "label": "Skala Fitur Sublinear TF + Normalisasi L2",
+      "type": "scaling",
+      "description": "Transformasi logaritmik frekuensi kata (1 + log(tf)) dan normalisasi panjang vektor L2 pada setiap ulasan sebelum masuk ke neuron input BPNN.",
+      "reason": "Algoritma Backpropagation sensitif terhadap perbedaan skala input; normalisasi fitur mempercepat konvergensi bobot, menstabilkan pelatihan, dan meningkatkan akurasi klasifikasi.",
+      "reference": "Saputra, Saifullah, Irawan, & Wanto (2026), 'Integrasi Strategi Pre-processing Data untuk Optimalisasi Akurasi Algoritma Backpropagation', EXPLORER, Vol. 6, No. 2, pp. 44-53 (DOI: 10.47065/explorer.v6i2.2743)."
     }
   ]
 }

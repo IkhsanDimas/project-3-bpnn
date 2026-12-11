@@ -1,4 +1,4 @@
-"""Utilitas pemuatan konfigurasi dan pemeriksaan status artefak model."""
+"""Utilitas pemuatan konfigurasi dan pemeriksaan ketersediaan artefak model."""
 
 from __future__ import annotations
 
@@ -19,12 +19,12 @@ def _load_json_file(path: Path) -> dict[str, Any]:
 
 
 def load_features_config() -> dict[str, Any]:
-    """Memuat skema fitur, informasi dataset, dan referensi dari artifacts/features_config.json."""
+    """Memuat konfigurasi fitur dan contoh uji dari artifacts/features_config.json."""
     return _load_json_file(ARTIFACTS_DIR / "features_config.json")
 
 
 def load_experiments_summary() -> dict[str, Any]:
-    """Memuat spesifikasi arsitektur BPNN dan tabel eksperimen dari artifacts/experiments_summary.json."""
+    """Memuat ringkasan arsitektur dan evaluasi model dari artifacts/experiments_summary.json."""
     return _load_json_file(ARTIFACTS_DIR / "experiments_summary.json")
 
 
@@ -38,7 +38,7 @@ def find_existing_artifact(stem: str) -> Path | None:
 
 
 def get_artifact_status() -> dict[str, bool]:
-    """Mengembalikan status ketersediaan seluruh file kontrak di folder artifacts/."""
+    """Mengembalikan status ketersediaan artefak inti untuk menjalankan prediksi."""
     return {
         "features_config": (ARTIFACTS_DIR / "features_config.json").exists(),
         "experiments_summary": (ARTIFACTS_DIR / "experiments_summary.json").exists(),

@@ -1,0 +1,69 @@
+{
+  "raw_dataset": "data\\raw\\PRDECT-ID Dataset.csv",
+  "raw_rows": 5400,
+  "raw_columns": [
+    "Category",
+    "Product Name",
+    "Location",
+    "Price",
+    "Overall Rating",
+    "Number Sold",
+    "Total Review",
+    "Customer Rating",
+    "Customer Review",
+    "Sentiment",
+    "Emotion"
+  ],
+  "missing_before": {
+    "Category": 0,
+    "Product Name": 0,
+    "Location": 0,
+    "Price": 0,
+    "Overall Rating": 0,
+    "Number Sold": 0,
+    "Total Review": 0,
+    "Customer Rating": 0,
+    "Customer Review": 0,
+    "Sentiment": 0,
+    "Emotion": 0
+  },
+  "sentiment_before": {
+    "Negative": 2821,
+    "Positive": 2579
+  },
+  "empty_after_clean_removed": 0,
+  "exact_text_duplicates_detected": 112,
+  "normalized_duplicates_removed": 150,
+  "clean_rows": 5250,
+  "sentiment_after": {
+    "Negative": 2734,
+    "Positive": 2516
+  },
+  "split_ratio": "80% Training / 20% Testing (Stratified, random_state=42)",
+  "train_rows": 4200,
+  "test_rows": 1050,
+  "train_distribution": {
+    "Negative": 2187,
+    "Positive": 2013
+  },
+  "test_distribution": {
+    "Negative": 547,
+    "Positive": 503
+  },
+  "train_test_clean_overlap": 0,
+  "tfidf_params": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 5000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lowercase": false
+  },
+  "tfidf_feature_count": 5000,
+  "label_mapping": {
+    "Negative": 0,
+    "Positive": 1
+  }
+}
