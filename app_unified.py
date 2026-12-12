@@ -29,7 +29,7 @@ Klasifikasi Sentimen Ulasan Produk E-Commerce + Vocabulary Checker
       📍 **KODE: LINE 195-200** → st.metric("Sentimen", result.prediction_label)
       
       → Label sentimen: "Positive" atau "Negative"
-      → Confidence score: Probabilitas keyakinan model (0-100%)
+      → Confidence score: Probabilitas kepercayaan model (0-100%)
       → Fitur aktif: X / 5000 fitur yang terdeteksi dari input user
       
       **DOSEN TANYA "Mana output hasil?" → TUNJUK LINE 195-200**
@@ -268,7 +268,7 @@ def render_prediction_result(result: PredictionResult) -> None:
         st.markdown("**Hasil Klasifikasi**")
         col1, col2, col3 = st.columns(3)
         col1.metric("Sentimen", result.prediction_label)
-        col2.metric("Keyakinan", f"{confidence:.1f}%" if confidence else "-")
+        col2.metric("Confidence", f"{confidence:.1f}%" if confidence else "-")
         col3.metric("Fitur Aktif", f"{result.matched_vocab_count} / {result.total_vocab_count}")
 
         if result.prediction_label == "Positive":
