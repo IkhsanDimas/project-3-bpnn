@@ -1,5 +1,6 @@
 {
-  "raw_dataset": "data\\raw\\PRDECT-ID Dataset.csv",
+  "raw_dataset": "data/raw/PRDECT-ID Dataset.csv",
+  "csv_separator": ";",
   "raw_rows": 5400,
   "raw_columns": [
     "Category",
@@ -24,33 +25,35 @@
     "Total Review": 0,
     "Customer Rating": 0,
     "Customer Review": 0,
-    "Sentiment": 0,
-    "Emotion": 0
+    "Sentiment": 2,
+    "Emotion": 2
   },
+  "missing_target_removed": 2,
   "sentiment_before": {
-    "Negative": 2821,
-    "Positive": 2579
+    "Negative": 2820,
+    "Positive": 2578
   },
   "empty_after_clean_removed": 0,
   "exact_text_duplicates_detected": 112,
-  "normalized_duplicates_removed": 150,
-  "clean_rows": 5250,
+  "normalized_duplicates_removed": 151,
+  "clean_rows": 5247,
   "sentiment_after": {
-    "Negative": 2734,
-    "Positive": 2516
+    "Negative": 2733,
+    "Positive": 2514
   },
   "split_ratio": "80% Training / 20% Testing (Stratified, random_state=42)",
-  "train_rows": 4200,
+  "train_rows": 4197,
   "test_rows": 1050,
   "train_distribution": {
-    "Negative": 2187,
-    "Positive": 2013
+    "Negative": 2186,
+    "Positive": 2011
   },
   "test_distribution": {
     "Negative": 547,
     "Positive": 503
   },
   "train_test_clean_overlap": 0,
+  "slang_dictionary_size": 118,
   "tfidf_params": {
     "ngram_range": [
       1,
@@ -59,9 +62,12 @@
     "max_features": 5000,
     "min_df": 2,
     "sublinear_tf": true,
+    "norm": "l2",
     "lowercase": false
   },
   "tfidf_feature_count": 5000,
+  "unigram_count": 2115,
+  "bigram_count": 2885,
   "label_mapping": {
     "Negative": 0,
     "Positive": 1

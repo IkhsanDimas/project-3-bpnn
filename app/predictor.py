@@ -3,12 +3,27 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import joblib
 
 from app.config_loader import find_existing_artifact
 from src.preprocessing.text_cleaner import extract_text_characteristics
+
+
+@lru_cache(maxsize=4)
+def _load_joblib_cached(path_str: str, mtime_ns: int) -> Any:
+    """Memuat artefak joblib dan melakukan cache berdasarkan path dan waktu modifikasi."""
+    del mtime_ns
+    return joblib.load(path_str)
+
+
+def _load_artifact(path: Path) -> Any:
+    """Memuat artefak dengan validasi mtime agar perubahan model selalu terbaca."""
+    stat = path.stat()
+    return _load_joblib_cached(str(path), stat.st_mtime_ns)
 
 
 @dataclass
@@ -73,8 +88,8 @@ def predict_review(raw_review: str, features_cfg: dict[str, Any]) -> PredictionR
     text_stats = extract_text_characteristics(raw_review)
     normalized_text = text_stats["normalized_text"]
 
-    bundle = joblib.load(preprocessor_path)
-    model = joblib.load(model_path)
+    bundle = _load_artifact(preprocessor_path)
+    model = _load_artifact(model_path)
 
     vectorizer = bundle["vectorizer"] if isinstance(bundle, dict) else bundle
     label_encoder = bundle.get("label_encoder") if isinstance(bundle, dict) else None

@@ -8,6 +8,8 @@ from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+SCREENSHOTS_DIR = PROJECT_ROOT / "docs" / "screenshots"
 
 
 def _load_json_file(path: Path) -> dict[str, Any]:
@@ -26,6 +28,14 @@ def load_features_config() -> dict[str, Any]:
 def load_experiments_summary() -> dict[str, Any]:
     """Memuat ringkasan arsitektur dan evaluasi model dari artifacts/experiments_summary.json."""
     return _load_json_file(ARTIFACTS_DIR / "experiments_summary.json")
+
+
+def load_preprocessing_report() -> dict[str, Any] | None:
+    """Memuat laporan preprocessing jika tersedia di data/processed/preprocessing_report.json."""
+    report_path = PROCESSED_DIR / "preprocessing_report.json"
+    if not report_path.exists():
+        return None
+    return _load_json_file(report_path)
 
 
 def find_existing_artifact(stem: str) -> Path | None:

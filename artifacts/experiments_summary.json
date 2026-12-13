@@ -1,32 +1,34 @@
 {
   "is_dummy": false,
   "task_type": "classification",
-  "best_model_name": "Model 3 (BPNN 3-Layer + Reg)",
+  "best_model_name": "Model 2 (BPNN 2-Layer / Agiputra 2026)",
   "architecture": {
     "input_neurons": 5000,
     "hidden_layers": [
-      128,
-      64,
-      32
+      100,
+      50
     ],
     "hidden_activation": "ReLU",
     "output_neurons": 1,
     "output_activation": "Logistic (Sigmoid)",
-    "learning_rate": 0.0005,
+    "learning_rate": 0.001,
     "epochs": 200,
     "epochs_converged": 13,
-    "batch_size": 32,
+    "batch_size": 64,
     "optimizer": "Adam",
     "framework": "scikit-learn (MLPClassifier)",
-    "other_params": "alpha=0.005, early_stopping=True, validation_fraction=0.1, n_iter_no_change=10, random_state=42"
+    "weights_count": 505050,
+    "total_parameters": 505201,
+    "other_params": "alpha=0.001, early_stopping=True, validation_fraction=0.1, n_iter_no_change=10, random_state=42"
   },
   "primary_metric_name": "F1-Score",
   "best_metrics": {
-    "Accuracy": 0.9705,
-    "Precision": 0.9816,
-    "Recall": 0.9563,
-    "F1-Score": 0.9688,
-    "ROC-AUC": 0.992
+    "Accuracy": 0.9581,
+    "Precision": 0.9713,
+    "Recall": 0.9404,
+    "F1-Score": 0.9556,
+    "Specificity": 0.9744,
+    "ROC-AUC": 0.9928
   },
   "confusion_matrix": {
     "labels": [
@@ -35,93 +37,135 @@
     ],
     "matrix": [
       [
-        538,
-        9
+        533,
+        14
       ],
       [
-        22,
-        481
+        30,
+        473
       ]
     ],
-    "tn": 538,
-    "fp": 9,
-    "fn": 22,
-    "tp": 481
+    "tn": 533,
+    "fp": 14,
+    "fn": 30,
+    "tp": 473
   },
   "dataset_split_summary": {
-    "train_rows": 4200,
+    "train_rows": 4197,
     "test_rows": 1050,
-    "split_ratio": "80% Training / 20% Testing (Stratified, random_state=42)"
+    "split_ratio": "80% Training / 20% Testing (Stratified, random_state=42)",
+    "internal_validation_note": "Dari data training, 10% disisihkan otomatis oleh MLPClassifier (validation_fraction=0.1) untuk memantau early stopping."
   },
   "experiments": [
     {
       "Model": "Model 1 (BPNN 1-Layer)",
       "Hidden Layer": "64",
+      "Weights": 320064,
+      "Total Params": 320129,
+      "Activation": "ReLU",
+      "Learning Rate": 0.001,
+      "Max Epoch": 200,
+      "Epochs Run": 19,
+      "Batch Size": 64,
+      "Optimizer": "Adam",
+      "Alpha (L2)": 0.0005,
+      "Train Acc": 0.9919,
+      "Accuracy": 0.9429,
+      "Train-Test Gap": 0.049,
+      "Precision": 0.9624,
+      "Recall": 0.9165,
+      "F1-Score": 0.9389,
+      "Specificity": 0.9671,
+      "ROC-AUC": 0.9919,
+      "TN": 529,
+      "FP": 18,
+      "FN": 42,
+      "TP": 461,
+      "Train Time (s)": 45.39
+    },
+    {
+      "Model": "Model 2 (BPNN 2-Layer / Agiputra 2026)",
+      "Hidden Layer": "100-50",
+      "Weights": 505050,
+      "Total Params": 505201,
       "Activation": "ReLU",
       "Learning Rate": 0.001,
       "Max Epoch": 200,
       "Epochs Run": 13,
       "Batch Size": 64,
       "Optimizer": "Adam",
-      "Train Acc": 0.9688,
-      "Accuracy": 0.9505,
-      "Precision": 0.9829,
-      "Recall": 0.9125,
-      "F1-Score": 0.9464,
-      "ROC-AUC": 0.9867,
-      "Train Time (s)": 17.78
-    },
-    {
-      "Model": "Model 2 (BPNN 2-Layer / Jurnal)",
-      "Hidden Layer": "100-50",
-      "Activation": "ReLU",
-      "Learning Rate": 0.001,
-      "Max Epoch": 200,
-      "Epochs Run": 23,
-      "Batch Size": 64,
-      "Optimizer": "Adam",
-      "Train Acc": 0.9962,
-      "Accuracy": 0.9657,
-      "Precision": 0.9775,
-      "Recall": 0.9503,
-      "F1-Score": 0.9637,
-      "ROC-AUC": 0.9911,
-      "Train Time (s)": 51.17
+      "Alpha (L2)": 0.001,
+      "Train Acc": 0.9859,
+      "Accuracy": 0.9581,
+      "Train-Test Gap": 0.0278,
+      "Precision": 0.9713,
+      "Recall": 0.9404,
+      "F1-Score": 0.9556,
+      "Specificity": 0.9744,
+      "ROC-AUC": 0.9928,
+      "TN": 533,
+      "FP": 14,
+      "FN": 30,
+      "TP": 473,
+      "Train Time (s)": 47.95
     },
     {
       "Model": "Model 3 (BPNN 3-Layer + Reg)",
       "Hidden Layer": "128-64-32",
+      "Weights": 650272,
+      "Total Params": 650497,
       "Activation": "ReLU",
       "Learning Rate": 0.0005,
       "Max Epoch": 200,
       "Epochs Run": 13,
       "Batch Size": 32,
       "Optimizer": "Adam",
-      "Train Acc": 0.9879,
-      "Accuracy": 0.9705,
-      "Precision": 0.9816,
-      "Recall": 0.9563,
-      "F1-Score": 0.9688,
-      "ROC-AUC": 0.992,
-      "Train Time (s)": 73.24
+      "Alpha (L2)": 0.005,
+      "Train Acc": 0.9883,
+      "Accuracy": 0.9543,
+      "Train-Test Gap": 0.034,
+      "Precision": 0.947,
+      "Recall": 0.9583,
+      "F1-Score": 0.9526,
+      "Specificity": 0.9506,
+      "ROC-AUC": 0.9931,
+      "TN": 520,
+      "FP": 27,
+      "FN": 21,
+      "TP": 482,
+      "Train Time (s)": 122.4
     },
     {
-      "Model": "Model 4 (BPNN Tanh + SGD)",
+      "Model": "Model 4 (BPNN 2-Layer Tanh + SGD)",
       "Hidden Layer": "100-50",
+      "Weights": 505050,
+      "Total Params": 505201,
       "Activation": "Tanh",
       "Learning Rate": 0.01,
       "Max Epoch": 200,
-      "Epochs Run": 29,
+      "Epochs Run": 24,
       "Batch Size": 64,
       "Optimizer": "SGD (Momentum 0.9)",
-      "Train Acc": 0.9907,
-      "Accuracy": 0.9648,
-      "Precision": 0.9834,
-      "Recall": 0.9423,
-      "F1-Score": 0.9624,
-      "ROC-AUC": 0.9923,
-      "Train Time (s)": 55.23
+      "Alpha (L2)": 0.001,
+      "Train Acc": 0.9831,
+      "Accuracy": 0.9524,
+      "Train-Test Gap": 0.0307,
+      "Precision": 0.9539,
+      "Recall": 0.9463,
+      "F1-Score": 0.9501,
+      "Specificity": 0.958,
+      "ROC-AUC": 0.9928,
+      "TN": 524,
+      "FP": 23,
+      "FN": 27,
+      "TP": 476,
+      "Train Time (s)": 63.64
     }
   ],
-  "conclusion": "Model 3 (BPNN 3-Layer + Reg) dengan arsitektur 5000 -> 128-64-32 -> 1, aktivasi ReLU / Logistic (Sigmoid), optimizer Adam, dan learning rate 0.0005 menghasilkan kinerja terbaik pada data uji (F1-Score 0.9688, Accuracy 0.9705, Precision 0.9816, Recall 0.9563, ROC-AUC 0.9920)."
+  "analysis": {
+    "selection_reason": "Model 2 (BPNN 2-Layer / Agiputra 2026) meraih F1-Score tertinggi (0.9556) dan Accuracy tertinggi (0.9581), unggul atas peringkat kedua Model 3 (BPNN 3-Layer + Reg) (F1 0.9526, Acc 0.9543).",
+    "generalization_note": "Selisih akurasi latih dan uji (Train-Test Gap) sebesar 0.0278 (Train 0.9859 vs Test 0.9581) dengan konvergensi pada epoch ke-13 berkat early stopping dan regularisasi L2 (alpha=0.001).",
+    "error_analysis": "Total kesalahan pada 1050 data uji adalah 44 ulasan (FP=14, FN=30); kesalahan didominasi oleh False Negative (ulasan positif terprediksi negatif)."
+  },
+  "conclusion": "Model 2 (BPNN 2-Layer / Agiputra 2026) dengan arsitektur 5000 -> 100-50 -> 1, aktivasi ReLU / Logistic (Sigmoid), optimizer Adam, dan learning rate 0.001 menghasilkan kinerja terbaik pada data uji (F1-Score 0.9556, Accuracy 0.9581, Precision 0.9713, Recall 0.9404, ROC-AUC 0.9928)."
 }

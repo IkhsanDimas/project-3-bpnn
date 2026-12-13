@@ -1,22 +1,26 @@
 {
   "is_dummy": false,
-  "project_title": "Klasifikasi Sentimen Ulasan Produk E-Commerce (BPNN)",
-  "project_subtitle": "Implementasi Backpropagation Neural Network Berdasarkan Karakteristik & Representasi Teks pada Dataset PRDECT-ID",
+  "project_title": "Implementasi Backpropagation Neural Network untuk Klasifikasi Sentimen Ulasan Produk E-Commerce Berdasarkan Karakteristik Teks",
+  "project_subtitle": "Klasifikasi Sentimen Ulasan PRDECT-ID Menggunakan Normalisasi Teks P6, TF-IDF Unigram-Bigram (5.000 Fitur), dan BPNN",
   "task_type": "classification",
   "problem_identification": {
-    "problem": "Platform e-commerce menghasilkan ribuan ulasan produk berbahasa Indonesia yang tidak terstruktur, penuh singkatan informal, serta variasi emosi sehingga sulit dipantau dan diklasifikasikan sentimennya secara manual.",
-    "importance": "Klasifikasi sentimen otomatis membantu mengidentifikasi keluhan maupun kepuasan pelanggan secara cepat agar kualitas produk dan layanan penjual dapat segera dievaluasi.",
-    "target_users": "Penjual/pelaku UMKM di e-commerce, tim pengelola toko online, dan calon pembeli yang membutuhkan ringkasan sentimen ulasan produk.",
-    "goal": "Membangun model Backpropagation Neural Network (BPNN / MLPClassifier) dengan preprocessing teks terstruktur dan menyajikan aplikasi web interaktif untuk klasifikasi sentimen ulasan produk secara real-time."
+    "problem": "Platform e-commerce menghasilkan ribuan ulasan produk berbahasa Indonesia yang tidak terstruktur dengan karakteristik teks informal, penuh singkatan, pengulangan huruf, serta variasi frasa negasi sehingga sulit dipantau dan diklasifikasikan sentimennya secara manual.",
+    "importance": "Klasifikasi sentimen otomatis membantu penjual dan pengelola toko mengidentifikasi keluhan maupun kepuasan pelanggan secara cepat agar kualitas produk dan layanan dapat segera dievaluasi.",
+    "target_users": "Penjual/pelaku UMKM di e-commerce, tim pengelola toko online, tim analisis layanan pelanggan, serta calon pembeli yang membutuhkan ringkasan sentimen ulasan.",
+    "goal": "Membangun model Backpropagation Neural Network (BPNN / MLPClassifier) dengan pipeline preprocessing teks yang sesuai karakteristik ulasan e-commerce Indonesia, menguji 4 variasi arsitektur/hyperparameter, dan menyajikan aplikasi web interaktif berbasis Streamlit untuk klasifikasi sentimen secara real-time."
   },
   "dataset_info": {
     "name": "PRDECT-ID (Indonesian Product Reviews Dataset)",
     "source": "Publik — Sutoyo et al. (2022), 'PRDECT-ID: Indonesian product reviews dataset for emotions classification tasks', Data in Brief, Vol. 44, Art. 108554 (DOI: 10.1016/j.dib.2022.108554) | File lokal: data/raw/PRDECT-ID Dataset.csv",
     "total_rows": 5400,
-    "clean_rows": 5250,
+    "valid_labeled_rows": 5398,
+    "missing_target_removed": 2,
+    "duplicates_removed": 151,
+    "clean_rows": 5247,
     "total_features": 5000,
-    "period": "Dipublikasikan Oktober 2022 (29 kategori produk Tokopedia)",
-    "split_ratio": "80% Training (4.200 ulasan) / 20% Testing (1.050 ulasan) — Stratified, random_state=42",
+    "raw_input_variable": "Customer Review (1 kolom teks ulasan mentah dari 11 kolom tersedia)",
+    "period": "Artikel dataset dipublikasikan Oktober 2022 (periode scraping ulasan Tokopedia tidak dirinci pada metadata CSV; mencakup 29 kategori produk)",
+    "split_ratio": "80% Training (4.197 ulasan) / 20% Testing (1.050 ulasan) — Stratified, random_state=42 (plus 10% validasi internal dari data training untuk early stopping)",
     "target_name": "Sentiment",
     "target_description": "Label sentimen biner hasil anotasi pada ulasan produk (0 = Negative, 1 = Positive)",
     "class_labels": {
@@ -36,49 +40,57 @@
     },
     {
       "label": "Contoh Ulasan Mengandung Negasi",
-      "text": "Harganya murah sih, tapi kualitas barang tidak sesuai deskripsi dan kurang memuaskan."
+      "text": "Tidak sesuai ekspektasi, kualitas barang kurang baik dan tidak berfungsi."
     }
   ],
   "features": [
     {
-      "name": "Customer Review (Normalized P6)",
-      "label": "Teks Ulasan Ternormalisasi (Case Folding + Slang Normalization)",
-      "type": "text",
-      "description": "Pembersihan URL, mention/hashtag, angka, karakter berulang (>=3 jadi 2), case folding huruf kecil, dan normalisasi singkatan informal (mis. tdk->tidak, blm->belum, bgt->banget) tanpa stemming maupun penghapusan stopword agresif.",
-      "reason": "Ulasan e-commerce Indonesia banyak menggunakan kata tidak baku dan variasi kapitalisasi; normalisasi teks + case folding (skenario P6) terbukti signifikan menaikkan F1-score (p=0.000774) dibanding pembersihan dasar, sedangkan stemming/stopword removal tidak memberi peningkatan signifikan.",
-      "reference": "Agiputra & Unjung (2026), 'Preprocessing Choices and N-gram Representation in Indonesian Product Review Sentiment Classification', CEPAT Journal, Vol. 5, No. 2, pp. 192-205 (DOI: 10.25124/cepat.v5i02.12451)."
-    },
-    {
       "name": "TF-IDF Unigram",
-      "label": "Bobot TF-IDF Unigram (2.146 Fitur Kata Tunggal)",
+      "label": "Bobot TF-IDF Unigram (2.115 Fitur Kata Tunggal)",
+      "feature_count": 2115,
       "type": "numeric_vector",
-      "description": "Pembobotan frekuensi kemunculan kata tunggal relatif terhadap seluruh korpus ulasan latih.",
-      "reason": "Menangkap kata-kata kunci pembawa muatan sentimen seperti 'bagus', 'cepat', 'rusak', atau 'kecewa' dengan bobot diskriminatif yang lebih baik dibanding frekuensi mentah.",
-      "reference": "Agiputra & Unjung (2026), CEPAT Journal Vol. 5 No. 2; serta Febrina (2025), 'Klasifikasi Sentimen Ulasan Produk Shopee Menggunakan Jaringan Syaraf Tiruan Backpropagation dan Random Forest', Jurnal J-MendiKKom, Vol. 2, No. 1, pp. 22-28."
+      "description": "Komponen kata tunggal (1-gram) dari vektor TF-IDF berdimensi total 5.000 hasil TfidfVectorizer(ngram_range=(1, 2), max_features=5000, min_df=2, sublinear_tf=True, norm='l2', lowercase=False) pada teks ternormalisasi.",
+      "reason": "Menangkap kata kunci pembawa polaritas sentimen produk seperti 'bagus', 'cepat', 'mantap', 'rusak', atau 'kecewa' dengan bobot yang menekan kata terlalu umum di seluruh korpus.",
+      "reference": "Agiputra & Unjung (2026), 'Preprocessing Choices and N-gram Representation in Indonesian Product Review Sentiment Classification', CEPAT Journal, Vol. 5, No. 2, pp. 192-205 (DOI: 10.25124/cepat.v5i02.12451), Section 2.3 & Table 11; serta Febrina (2025), 'Klasifikasi Sentimen Ulasan Produk Shopee Menggunakan Jaringan Syaraf Tiruan Backpropagation dan Random Forest', Jurnal J-MendiKKom, Vol. 2, No. 1, pp. 22-28 (pembobotan TF-IDF untuk JST Backpropagation)."
     },
     {
       "name": "TF-IDF Bigram",
-      "label": "Bobot TF-IDF Bigram (2.854 Fitur Pasangan 2 Kata, Total 5.000 Fitur)",
+      "label": "Bobot TF-IDF Bigram (2.885 Fitur Pasangan 2 Kata)",
+      "feature_count": 2885,
       "type": "numeric_vector",
-      "description": "Representasi pasangan dua kata berurutan pada TfidfVectorizer(ngram_range=(1,2), max_features=5000, min_df=2).",
-      "reason": "Menangkap konteks frasa lokal seperti 'tidak bagus' atau 'pengiriman lama'; penambahan bigram terbukti meningkatkan F1-score MLP secara signifikan secara statistik (p=0.005682) dibanding unigram saja.",
-      "reference": "Agiputra & Unjung (2026), CEPAT Journal, Vol. 5, No. 2, pp. 192-205."
+      "description": "Komponen pasangan dua kata berurutan (2-gram) pada top-5.000 kosakata TF-IDF latih (min_df=2) yang masuk ke neuron input BPNN bersama Unigram.",
+      "reason": "Menangkap konteks frasa lokal dan pembalikan makna oleh kata negasi pada karakteristik teks ulasan (mis. 'tidak bagus', 'kurang memuaskan', 'pengiriman cepat'); penambahan bigram terbukti secara statistik meningkatkan F1-score dibanding unigram saja (p=0.005682).",
+      "reference": "Agiputra & Unjung (2026), CEPAT Journal, Vol. 5, No. 2, pp. 192-205, Section 2.3 & Section 3.4 Table 12 (uji Nadeau-Bengio dengan koreksi Holm: Unigram+Bigram vs Unigram, mean delta F1 = +0.008855, p = 0.005682)."
+    }
+  ],
+  "raw_input_and_preprocessing": [
+    {
+      "stage": "Variabel Input Mentah: Customer Review",
+      "role": "Sumber teks mentah (bukan fitur numerik langsung)",
+      "description": "Mengambil kolom Customer Review dan target Sentiment dari 11 kolom tersedia (kolom Customer Rating dan Emotion dikecualikan untuk mencegah data leakage).",
+      "reason": "Dataset PRDECT-ID dipilih karena merepresentasikan karakteristik teks ulasan e-commerce Indonesia (bahasa informal, singkatan, variasi ejaan, dan noise).",
+      "reference": "Sutoyo et al. (2022), Data in Brief Vol. 44, Art. 108554; serta Agiputra & Unjung (2026), Section 2.1 Table 1 (Data Characteristics)."
     },
     {
-      "name": "Negation Preservation",
-      "label": "Pelestarian Kata Negasi (tidak, bukan, kurang, jangan, belum, tanpa)",
-      "type": "lexical_rule",
-      "description": "Kata negasi dipertahankan utuh selama preprocessing agar tetap berpasangan dengan kata sifat di sebelahnya pada fitur unigram/bigram.",
-      "reason": "Penghapusan kata negasi sebagai stopword dapat membalik makna ulasan (mis. 'tidak bagus' terbaca 'bagus'); pemeliharaan kata negasi menjaga keutuhan arah sentimen.",
-      "reference": "Agiputra & Unjung (2026), Section 2.2 (p. 195); serta didukung Solihin, Utomo, & Barkah (2026), 'Impact of Stopword Variation on Qur'anic Text Classification using SVM and BPNN', JINITA, Vol. 8, No. 1, pp. 173-183 (DOI: 10.35970/jinita.v8i1.3069) mengenai bahaya penghapusan kata penting."
+      "stage": "Pembersihan Teks, Case Folding & Normalisasi Slang (Adaptasi Skenario P6)",
+      "role": "Tahap preprocessing teks sebelum ekstraksi TF-IDF",
+      "description": "Menghapus URL, mention/hashtag, emoji, karakter kontrol, angka, tanda baca; case folding ke huruf kecil; mereduksi huruf berulang >=3 menjadi 2; serta menormalisasi singkatan/slang menggunakan kamus terkurasi lokal berisi 118 entri dominan ulasan e-commerce Indonesia (SLANG_NORMALIZATION_MAP) tanpa stopword removal dan tanpa stemming. (Catatan transparansi: jurnal acuan memakai kamus Twitter new_kamusalay milik Ibrohim & Budi, sedangkan proyek ini memakai kamus ringan terkurasi lokal agar deterministik dan fokus pada istilah e-commerce).",
+      "reason": "Skenario P6 terbukti secara statistik mengungguli basic cleaning P1 (p=0.000774), sedangkan penambahan stopword removal (P7, p=0.682) dan stemming (P8, p=0.395) tidak menghasilkan peningkatan signifikan.",
+      "reference": "Agiputra & Unjung (2026), CEPAT Journal, Vol. 5, No. 2, pp. 195-201, Section 2.2 Table 3 & Section 3.4 Table 12."
     },
     {
-      "name": "Sublinear TF & L2 Normalization",
-      "label": "Skala Fitur Sublinear TF + Normalisasi L2",
-      "type": "scaling",
-      "description": "Transformasi logaritmik frekuensi kata (1 + log(tf)) dan normalisasi panjang vektor L2 pada setiap ulasan sebelum masuk ke neuron input BPNN.",
-      "reason": "Algoritma Backpropagation sensitif terhadap perbedaan skala input; normalisasi fitur mempercepat konvergensi bobot, menstabilkan pelatihan, dan meningkatkan akurasi klasifikasi.",
-      "reference": "Saputra, Saifullah, Irawan, & Wanto (2026), 'Integrasi Strategi Pre-processing Data untuk Optimalisasi Akurasi Algoritma Backpropagation', EXPLORER, Vol. 6, No. 2, pp. 44-53 (DOI: 10.47065/explorer.v6i2.2743)."
+      "stage": "Pelestarian Kata Negasi (tidak, bukan, kurang, jangan, belum, tanpa)",
+      "role": "Aturan leksikal & indikator inspeksi UI (bukan kolom fitur terpisah di BPNN)",
+      "description": "Karena pipeline tidak menerapkan stopword removal, seluruh kata negasi tetap dipertahankan untuk membentuk bigram TF-IDF yang akurat dan turut ditampilkan pada inspeksi karakteristik teks di aplikasi.",
+      "reason": "Menghapus kata negasi sebagai stopword berisiko membalik polaritas kalimat (mis. 'tidak bagus' terbaca 'bagus').",
+      "reference": "Agiputra & Unjung (2026), Section 2.2 (p. 195) mengenai pengecualian kata negasi pada daftar stopword; serta didukung prinsip umum dari Solihin, Utomo, & Barkah (2026), JINITA, Vol. 8, No. 1, pp. 173-183 (DOI: 10.35970/jinita.v8i1.3069) Section 3.5 Table 6 mengenai bahaya penghapusan kata fungsional/penghubung secara agresif (dengan catatan studi Solihin et al. dilakukan pada teks terjemahan Al-Qur'an)."
+    },
+    {
+      "stage": "Pembobotan Sublinear TF & Normalisasi Vektor L2",
+      "role": "Transformasi skala vektor fitur TF-IDF (parameter TfidfVectorizer)",
+      "description": "Menggunakan sublinear_tf=True (1 + log(tf)) untuk meredam dominasi kata yang diulang sangat sering dalam satu ulasan dan norm='l2' agar setiap vektor ulasan memiliki panjang Euclidean 1 sebelum masuk ke input layer BPNN.",
+      "reason": "Pada jaringan syaraf tiruan Backpropagation, perbedaan skala input yang besar membuat pembaruan bobot tidak stabil dan memperlambat konvergensi.",
+      "reference": "Prinsip umum pentingnya penyeragaman skala fitur input untuk stabilitas pelatihan dan konvergensi BPNN didukung oleh Saputra, Saifullah, Irawan, & Wanto (2026), 'Integrasi Strategi Pre-processing Data untuk Optimalisasi Akurasi Algoritma Backpropagation', EXPLORER, Vol. 6, No. 2, pp. 44-53 (DOI: 10.47065/explorer.v6i2.2743) pada kasus prediksi data numerik."
     }
   ]
 }
