@@ -50,7 +50,7 @@
       "feature_count": 2115,
       "type": "numeric_vector",
       "description": "Komponen kata tunggal (1-gram) dari vektor TF-IDF berdimensi total 5.000 hasil TfidfVectorizer(ngram_range=(1, 2), max_features=5000, min_df=2, sublinear_tf=True, norm='l2', lowercase=False) pada teks ternormalisasi.",
-      "reason": "Menangkap kata kunci pembawa polaritas sentimen produk seperti 'bagus', 'cepat', 'mantap', 'rusak', atau 'kecewa' dengan bobot yang menekan kata terlalu umum di seluruh korpus.",
+      "reason": "Fitur TF-IDF Unigram digunakan karena berdasarkan referensi penelitian Agiputra & Unjung (2026) dan Febrina (2025), pembobotan TF-IDF kata tunggal (seperti 'bagus', 'cepat', 'mantap', 'rusak', 'kecewa') mampu membedakan kata kunci pembawa sentimen dengan lebih diskriminatif dibanding frekuensi mentah pada BPNN.",
       "reference": "Agiputra & Unjung (2026), 'Preprocessing Choices and N-gram Representation in Indonesian Product Review Sentiment Classification', CEPAT Journal, Vol. 5, No. 2, pp. 192-205 (DOI: 10.25124/cepat.v5i02.12451), Section 2.3 & Table 11; serta Febrina (2025), 'Klasifikasi Sentimen Ulasan Produk Shopee Menggunakan Jaringan Syaraf Tiruan Backpropagation dan Random Forest', Jurnal J-MendiKKom, Vol. 2, No. 1, pp. 22-28 (pembobotan TF-IDF untuk JST Backpropagation)."
     },
     {
@@ -59,7 +59,7 @@
       "feature_count": 2885,
       "type": "numeric_vector",
       "description": "Komponen pasangan dua kata berurutan (2-gram) pada top-5.000 kosakata TF-IDF latih (min_df=2) yang masuk ke neuron input BPNN bersama Unigram.",
-      "reason": "Menangkap konteks frasa lokal dan pembalikan makna oleh kata negasi pada karakteristik teks ulasan (mis. 'tidak bagus', 'kurang memuaskan', 'pengiriman cepat'); penambahan bigram terbukti secara statistik meningkatkan F1-score dibanding unigram saja (p=0.005682).",
+      "reason": "Fitur TF-IDF Bigram digunakan karena berdasarkan referensi penelitian Agiputra & Unjung (2026), CEPAT Journal Vol. 5 No. 2 (Section 3.4 Table 12), penambahan pasangan dua kata berurutan (seperti 'tidak bagus', 'kurang memuaskan', 'pengiriman cepat') terbukti secara statistik meningkatkan F1-score dibanding unigram saja (p=0.005682) karena menangkap konteks frasa lokal dan kata negasi.",
       "reference": "Agiputra & Unjung (2026), CEPAT Journal, Vol. 5, No. 2, pp. 192-205, Section 2.3 & Section 3.4 Table 12 (uji Nadeau-Bengio dengan koreksi Holm: Unigram+Bigram vs Unigram, mean delta F1 = +0.008855, p = 0.005682)."
     }
   ],

@@ -30,15 +30,19 @@ PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 SCREENSHOTS_DIR = PROJECT_ROOT / "docs" / "screenshots"
 
-# ---------------------------------------------------------------------------
-# KONFIGURASI EKSPERIMEN MODEL BPNN (4 Konfigurasi Berbeda)
-# - Model 1: Arsitektur dasar 1 hidden layer (baseline kompleksitas rendah)
-# - Model 2: Arsitektur 2 hidden layer (100-50) mengadopsi konfigurasi MLP-3
-#            pada Agiputra & Unjung (2026), CEPAT Journal Vol. 5 No. 2, Table 5
-# - Model 3: Rancangan 3 hidden layer (128-64-32) dengan regularisasi L2 lebih
-#            kuat (alpha=0.005), learning rate lebih kecil, dan batch_size=32
-# - Model 4: Komparasi fungsi aktivasi Tanh dan optimizer SGD (Momentum 0.9)
-# ---------------------------------------------------------------------------
+# ==============================================================================
+# [TAHAP 5 & 6] Perancangan 4 Konfigurasi Eksperimen BPNN
+# ------------------------------------------------------------------------------
+# Baris 46 sampai 107 di bawah ini mendefinisikan empat konfigurasi arsitektur
+# dan hyperparameter Backpropagation Neural Network (MLPClassifier) untuk
+# diuji pada dataset PRDECT-ID. Seluruh model menerima Input Layer berdimensi
+# 5.000 neuron yang berasal dari 2 kelompok fitur TF-IDF (2.115 Unigram dan
+# 2.885 Bigram). Model 1 menguji arsitektur dasar 1 lapis (64 neuron), Model 2
+# mengadopsi arsitektur 2 lapis (100-50) dari konfigurasi MLP-3 penelitian
+# Agiputra & Unjung (2026) pada CEPAT Journal Vol. 5 No. 2 Table 5, Model 3
+# menguji arsitektur 3 lapis (128-64-32) dengan regularisasi lebih kuat, dan
+# Model 4 membandingkan fungsi aktivasi Tanh serta optimizer SGD Momentum.
+# ==============================================================================
 EXPERIMENT_CONFIGS: list[dict[str, Any]] = [
     {
         "name": "Model 1 (BPNN 1-Layer)",
@@ -228,6 +232,19 @@ def run_experiments() -> dict[str, Any]:
     """Melatih seluruh konfigurasi BPNN, memilih model terbaik, dan menyimpan artefak."""
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
+    # ==========================================================================
+    # [TAHAP 3 - POIN 8] Pemuatan Data Training (4.197) dan Testing (1.050)
+    # --------------------------------------------------------------------------
+    # Baris 248 sampai 258 di bawah ini memuat matriks sparse TF-IDF dan label
+    # target yang sudah dibagi sebelumnya pada tahap preprocessing secara
+    # terpisah (80% training dan 20% testing). Matriks X_train berukuran
+    # (4.197 x 5.000) digunakan untuk melatih bobot jaringan, sedangkan matriks
+    # X_test berukuran (1.050 x 5.000) disimpan murni untuk menguji kemampuan
+    # generalisasi model pada ulasan yang belum pernah dilihat saat pelatihan.
+    # Pada tahap pelatihan berikutnya, parameter validation_fraction=0.1 juga
+    # akan menyisihkan 10% dari data training (~420 ulasan) sebagai validasi
+    # internal untuk memantau kondisi berhenti dini (early stopping).
+    # ==========================================================================
     X_train = sparse.load_npz(PROCESSED_DIR / "X_train_tfidf.npz")
     X_test = sparse.load_npz(PROCESSED_DIR / "X_test_tfidf.npz")
     y_train = np.load(PROCESSED_DIR / "y_train.npy")
@@ -239,8 +256,20 @@ def run_experiments() -> dict[str, Any]:
     n_features = int(X_train.shape[1])
     experiments_table: list[dict[str, Any]] = []
     trained_records: list[dict[str, Any]] = []
+    # --- Selesai Blok [TAHAP 3 - POIN 8] Pemuatan Data Training dan Testing ---
 
     for cfg in EXPERIMENT_CONFIGS:
+        # ======================================================================
+        # [TAHAP 5 & 6] Inisialisasi dan Pelatihan Model Backpropagation
+        # ----------------------------------------------------------------------
+        # Baris 273 sampai 290 di bawah ini membangun objek MLPClassifier dan
+        # melatihnya pada data training. Dalam setiap epoch, vektor TF-IDF
+        # (5.000 fitur) diteruskan melalui lapisan tersembunyi menuju neuron
+        # output Sigmoid, lalu dihitung kesalahan Binary Cross-Entropy dan
+        # diperbarui bobotnya mundur (backpropagation) per mini-batch memakai
+        # optimizer Adam atau SGD Momentum sampai konvergen atau mencapai batas
+        # early stopping (10 epoch berturut-turut tanpa peningkatan skor).
+        # ======================================================================
         model = MLPClassifier(
             hidden_layer_sizes=cfg["hidden_layer_sizes"],
             activation=cfg["activation"],
@@ -259,7 +288,25 @@ def run_experiments() -> dict[str, Any]:
         start = time.perf_counter()
         model.fit(X_train, y_train)
         elapsed = time.perf_counter() - start
+        # --- Selesai Blok [TAHAP 5 & 6] Pelatihan Model BPNN ---
 
+        # ======================================================================
+        # [TAHAP 3 - POIN 9] Metode Evaluasi Kinerja Klasifikasi pada Data Uji
+        # ----------------------------------------------------------------------
+        # Baris 310 sampai 323 di bawah ini menghitung seluruh metrik evaluasi
+        # klasifikasi pada 1.050 data testing yang tidak ikut dilatih. Metrik
+        # yang diukur meliputi Accuracy (persentase total prediksi benar),
+        # Precision (ketepatan tebakan Positive), Recall (kelengkapan deteksi
+        # kelas Positive aktual), F1-Score (rata-rata harmonik Precision dan
+        # Recall yang menjadi metrik utama pemilihan model terbaik), Specificity
+        # (ketepatan deteksi kelas Negative aktual), ROC-AUC (daya pisah kelas
+        # di berbagai ambang probabilitas), serta Confusion Matrix (TN, FP, FN,
+        # TP). Sebagai contoh nyata pada Model 2 yang keluar sebagai model
+        # terbaik, Confusion Matrix menghasilkan TN=533, FP=14, FN=30, dan
+        # TP=473 sehingga diperoleh Accuracy 0,9581 (95,81%), Precision 0,9713
+        # (97,13%), Recall 0,9404 (94,04%), F1-Score 0,9556 (95,56%),
+        # Specificity 0,9744 (97,44%), dan ROC-AUC 0,9928.
+        # ======================================================================
         train_pred = model.predict(X_train)
         test_pred = model.predict(X_test)
         test_proba = model.predict_proba(X_test)[:, 1]
@@ -274,6 +321,7 @@ def run_experiments() -> dict[str, Any]:
         tn, fp, fn, tp = (int(v) for v in cm.ravel())
         specificity = tn / (tn + fp) if (tn + fp) > 0 else 0.0
         weights_count, total_params = _count_parameters(model)
+        # --- Selesai Blok [TAHAP 3 - POIN 9] Perhitungan Metrik Evaluasi ---
 
         row = {
             "Model": cfg["name"],

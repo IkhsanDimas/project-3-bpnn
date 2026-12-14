@@ -85,8 +85,20 @@ def predict_review(raw_review: str, features_cfg: dict[str, Any]) -> PredictionR
             "Jalankan `python src/preprocessing/preprocess.py` dan `python src/modeling/train_bpnn.py`."
         )
 
+    # ==========================================================================
+    # [TAHAP 3 - POIN 7] Normalisasi Teks Input Pengguna di Aplikasi
+    # --------------------------------------------------------------------------
+    # Baris 99 sampai 100 di bawah ini membersihkan dan menormalisasi satu
+    # ulasan mentah yang diketikkan pengguna pada antarmuka web Streamlit.
+    # Teks tersebut dilewatkan melalui extract_text_characteristics() sehingga
+    # mengalami pembersihan tanda baca, case folding, normalisasi kamus slang
+    # 118 entri, serta pelestarian kata negasi agar formatnya identik dengan
+    # data latih. Sebagai contoh, kalimat "Brg tdk bagus!!" otomatis berubah
+    # menjadi "barang tidak bagus" sebelum diekstraksi bobot fiturnya.
+    # ==========================================================================
     text_stats = extract_text_characteristics(raw_review)
     normalized_text = text_stats["normalized_text"]
+    # --- Selesai Blok [TAHAP 3 - POIN 7] Normalisasi Input Pengguna ---
 
     bundle = _load_artifact(preprocessor_path)
     model = _load_artifact(model_path)
@@ -99,10 +111,30 @@ def predict_review(raw_review: str, features_cfg: dict[str, Any]) -> PredictionR
         "1": "Positive",
     }
 
+    # ==========================================================================
+    # [TAHAP 3 - POIN 3, 4, 5] Transformasi ke 5.000 Fitur TF-IDF Unigram-Bigram
+    # --------------------------------------------------------------------------
+    # Baris 125 sampai 127 di bawah ini mengubah teks bersih menjadi vektor
+    # sparse berdimensi 5.000 menggunakan objek TfidfVectorizer yang sudah
+    # dilatih pada tahap preprocessing (tanpa melakukan fit ulang). Nilai bobot
+    # tersebut terbagi ke dalam 2 kelompok fitur (2.115 Unigram dan 2.885 Bigram)
+    # berdasarkan referensi Agiputra & Unjung (2026) dan Febrina (2025). Sebagai
+    # contoh, input "barang tidak bagus" akan mengaktifkan bobot fitur Unigram
+    # ("barang", "tidak", "bagus") sekaligus Bigram ("tidak bagus").
+    # ==========================================================================
     tfidf_matrix = vectorizer.transform([normalized_text])
     matched_count = int(tfidf_matrix.nnz)
     top_terms = _extract_top_tfidf_terms(vectorizer, tfidf_matrix, top_n=None)  # None = tampilkan semua
+    # --- Selesai Blok [TAHAP 3 - POIN 3, 4, 5] Transformasi TF-IDF Inferensi ---
 
+    # ==========================================================================
+    # [TAHAP 3 - POIN 6] Prediksi Kelas dan Pemetaan Label Target (0 atau 1)
+    # --------------------------------------------------------------------------
+    # Baris 138 sampai 148 di bawah ini menjalankan prediksi model BPNN
+    # terhadap vektor 5.000 fitur TF-IDF untuk menghasilkan kelas numerik
+    # (0 atau 1) beserta skor probabilitas tiap kelas dari lapisan output
+    # Sigmoid, lalu memetakannya kembali ke label "Negative" atau "Positive".
+    # ==========================================================================
     raw_pred = int(model.predict(tfidf_matrix)[0])
     pred_label = _map_class_label(raw_pred, class_labels, label_encoder)
 
@@ -114,6 +146,7 @@ def predict_review(raw_review: str, features_cfg: dict[str, Any]) -> PredictionR
             _map_class_label(cls_val, class_labels, label_encoder): round(float(prob), 4)
             for cls_val, prob in zip(model_classes, proba_row)
         }
+    # --- Selesai Blok [TAHAP 3 - POIN 6] Prediksi & Pemetaan Target ---
 
     return PredictionResult(
         prediction_label=pred_label,

@@ -285,7 +285,17 @@ def _render_overview_and_evaluation_page(
         st.write(f"**Pengguna Sasaran:** {prob.get('target_users', '-')}")
         st.write(f"**Tujuan Aplikasi:** {prob.get('goal', '-')}")
 
-    # 2. Dataset & Preprocessing
+    # ==========================================================================
+    # [TAHAP 3 - POIN 1, 2, 6, 7, 8] Tampilan Sumber Dataset, Target & Split
+    # --------------------------------------------------------------------------
+    # Baris 299 sampai 319 di bawah ini merender kartu informasi dataset pada
+    # halaman Evaluasi & Fitur Model di Streamlit. Bagian ini menampilkan sumber
+    # publik dataset PRDECT-ID (Sutoyo et al., 2022), penjelasan target biner
+    # Sentiment (0 = Negative, 1 = Positive), metrik perubahan jumlah data dari
+    # 5.400 baris mentah menjadi 5.247 baris bersih setelah penghapusan 2 baris
+    # tanpa target dan 151 duplikat, serta proporsi pembagian 80% Training
+    # (4.197) dan 20% Testing (1.050) beserta ukuran kamus slang 118 entri.
+    # ==========================================================================
     ds = features_cfg.get("dataset_info", {})
     with st.container(border=True):
         st.markdown("**2. Dataset & Ringkasan Preprocessing**")
@@ -307,8 +317,17 @@ def _render_overview_and_evaluation_page(
                 f"Overlap Train-Test: {prep_report.get('train_test_clean_overlap', '-')} | "
                 f"Kamus Slang Lokal: {prep_report.get('slang_dictionary_size', '-')} entri"
             )
+    # --- Selesai Blok [TAHAP 3 - POIN 1, 2, 6, 7, 8] Tampilan Dataset ---
 
-    # 3. Pemisahan Tegas Fitur Input vs Preprocessing
+    # ==========================================================================
+    # [TAHAP 3 - POIN 3, 4, 5] Tampilan Tabel 5.000 Fitur dan Referensi Jurnal
+    # --------------------------------------------------------------------------
+    # Baris 331 sampai 357 di bawah ini membaca daftar fitur dari
+    # artifacts/features_config.json untuk menampilkan tabel 2 kelompok fitur
+    # numerik input BPNN (2.115 Unigram dan 2.885 Bigram) lengkap beserta alasan
+    # dan referensi ilmiahnya, serta menyediakan expander terpisah yang merinci
+    # variabel mentah Customer Review dan tahapan preprocessing pembentuk fitur.
+    # ==========================================================================
     st.markdown("**3. Fitur Input Numerik BPNN & Referensi Penelitian**")
     st.info(
         "BPNN menerima **5.000 fitur numerik TF-IDF** yang diekstrak dari 1 variabel teks mentah (`Customer Review`). "
@@ -336,6 +355,17 @@ def _render_overview_and_evaluation_page(
             for p in features_cfg.get("raw_input_and_preprocessing", [])
         ]
         st.dataframe(pd.DataFrame(prep_rows), use_container_width=True, hide_index=True)
+    # --- Selesai Blok [TAHAP 3 - POIN 3, 4, 5] Tampilan Fitur & Referensi ---
+
+    # ==========================================================================
+    # [TAHAP 3 - POIN 9 & TAHAP 6, 7] Tampilan Evaluasi & Perbandingan 4 Model
+    # --------------------------------------------------------------------------
+    # Baris 371 sampai 408 di bawah ini menampilkan tabel hasil eksperimen dari
+    # artifacts/experiments_summary.json, lima metrik utama model terbaik
+    # (Accuracy, Precision, Recall, F1-Score, ROC-AUC), tiga grafik evaluasi
+    # (perbandingan model, confusion matrix, dan kurva loss), serta analisis
+    # pemilihan model terbaik.
+    # ==========================================================================
 
     # 4. Perbandingan 4 Eksperimen Model BPNN
     st.markdown("**4. Hasil Perbandingan 4 Konfigurasi Eksperimen BPNN**")
@@ -376,6 +406,7 @@ def _render_overview_and_evaluation_page(
             st.write(f"- **Generalisasi:** {analysis.get('generalization_note', '-')}")
             st.write(f"- **Analisis Error:** {analysis.get('error_analysis', '-')}")
             st.success(exp_summary.get("conclusion", ""))
+    # --- Selesai Blok [TAHAP 3 - POIN 9 & TAHAP 6, 7] Evaluasi Model ---
 
 
 def _render_vocabulary_page() -> None:
@@ -453,7 +484,7 @@ def main() -> None:
         st.markdown("### Menu Navigasi")
         page = st.radio(
             "Pilih halaman",
-            ["Klasifikasi Sentimen", "Evaluasi & Fitur Model", "Vocabulary Checker"],
+            ["Klasifikasi Sentimen", "Vocabulary Checker"],
             label_visibility="collapsed",
         )
         st.divider()
@@ -464,8 +495,6 @@ def main() -> None:
 
     if page == "Klasifikasi Sentimen":
         _render_classification_page(features_cfg, exp_summary)
-    elif page == "Evaluasi & Fitur Model":
-        _render_overview_and_evaluation_page(features_cfg, exp_summary, prep_report)
     else:
         _render_vocabulary_page()
 
